@@ -1,18 +1,24 @@
-temperature = 10
-is_rainy = True
-is_raining_heavily = False
+temperature = float(input("Введите температуру (°C): "))
 
-if temperature < 0:
-    clothing = "Надеть пальто и шапку"
-elif temperature < 15:
-    clothing = "Надеть куртку"
-else:
-    clothing = "Надеть футболку"
-
-if is_rainy:
-    if is_raining_heavily:
-        clothing += " и надеть дождевик"
+if 20 < temperature < 30:
+    is_rainy = input("Есть ли осадки? (да/нет): ").lower()
+    if is_rainy == "да":
+        clothes = "футболку, шорты и дождевик"
     else:
-        clothing += " и взять зонт"
+        clothes = "футболку и шорты"
 
-print(clothing)
+elif temperature > 0:
+    is_rainy = input("Есть ли осадки? (да/нет): ").lower()
+    if is_rainy == "да":
+        is_heavy_rain = input("Осадки сильные? (да/нет): ").lower()
+        if is_heavy_rain == "да":
+            clothes = "пальто, резиновые сапоги и зонт"
+        else:
+            clothes = "пальто и дождевик"
+    else:
+        clothes = "пальто"
+
+else:
+    clothes = "пуховик"
+
+print(f"Рекомендуется надеть: {clothes}.")
