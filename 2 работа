@@ -1,0 +1,57 @@
+```python
+pool = """
+|1|2|3|
+|4|5|6|
+|7|8|9|"""
+
+t = True
+com = ""
+com1 = ""
+nums = "123456789"
+print(pool)
+
+win_combinations = [
+    ("1", "2", "3"), ("4", "5", "6"), ("7", "8", "9"),
+    ("1", "4", "7"), ("2", "5", "8"), ("3", "6", "9"),
+    ("1", "5", "9"), ("3", "5", "7")
+]
+
+while t:
+    x = input("Куда поставить крест? ")
+    while x not in nums:
+        x = input("Позиция занята! Куда поставить крест? ")
+    pool = pool.replace(x, "x")
+    nums = nums.replace(x, "")
+    com += x
+    print(pool)
+    
+    if nums == "":
+        print("Ничья")
+        break
+    
+    for comb in win_combinations:
+        if all(pos in com for pos in comb):
+            print("Победил крест")
+            t = False
+            break
+    if not t:
+        break
+        
+    y = input("Куда поставить ноль? ")
+    while y not in nums:
+        y = input("Позиция занята! Куда поставить ноль? ")
+    pool = pool.replace(y, "o")
+    nums = nums.replace(y, "")
+    com1 += y
+    print(pool)
+    
+    if nums == "":
+        print("Ничья")
+        break
+    
+    for comb in win_combinations:
+        if all(pos in com1 for pos in comb):
+            print("Победил ноль")
+            t = False
+            break
+```
