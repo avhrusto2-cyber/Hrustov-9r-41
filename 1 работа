@@ -1,0 +1,18 @@
+temperature = 10
+is_rainy = True
+is_raining_heavily = False
+
+if temperature < 0:
+    clothing = "Надеть пальто и шапку"
+elif temperature < 15:
+    clothing = "Надеть куртку"
+else:
+    clothing = "Надеть футболку"
+
+if is_rainy:
+    if is_raining_heavily:
+        clothing += " и надеть дождевик"
+    else:
+        clothing += " и взять зонт"
+
+print(clothing)
